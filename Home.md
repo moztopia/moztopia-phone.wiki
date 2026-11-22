@@ -13,6 +13,6 @@ Source: [moztopia/moztopia-phone](https://github.com/moztopia/moztopia-phone). T
 
 The initial source has not been tagged or published. Use the source repository's local path-repository acceptance procedure until a release is explicitly authorized. Metadata validity does not prove ownership, assignment, activity or reachability.
 
-This guide describes source 0.3.0 at [revision cec0d34](https://github.com/moztopia/moztopia-phone/tree/cec0d34ccba4df9deeb6e9782d83aa9a433b32dc). The package has not been tagged or published.
+This guide describes source 0.3.1 at [revision 9732abf](https://github.com/moztopia/moztopia-phone/tree/9732abf8446839f9030cd503e6ecfb7ae3ea31ea). The package has not been tagged or published.
 
 by-dolly
