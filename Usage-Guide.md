@@ -2,7 +2,7 @@
 
 **Small tools. Powerful AI.** A headless Laravel SDK for strict international telephone-number parsing, validation, formatting, comparison and extraction. Powered by the maintained PHP port of Google's libphonenumber, with no network calls, UI, migrations or configuration.
 
-This source is preparing its initial release. No Git tag, GitHub release or Packagist publication has been made. The installation command below is the intended published-package workflow; use the [local acceptance procedure](https://github.com/moztopia/moztopia-phone/blob/9732abf8446839f9030cd503e6ecfb7ae3ea31ea/docs/integration-acceptance.md) before publication.
+This source is preparing its initial release. No Git tag, GitHub release or Packagist publication has been made. The installation command below is the intended published-package workflow; use the [local acceptance procedure](https://github.com/moztopia/moztopia-phone/blob/910bd255129513f7669686501e3b6a73e4bbfcbb/docs/integration-acceptance.md) before publication.
 
 ## Install and start
 
@@ -21,7 +21,7 @@ Phone::format('0812345678', 'national', 'TH'); // '081 234 5678'
 Phone::equals('0812345678', '+66812345678', 'TH'); // true
 ```
 
-Requirements: Laravel/Illuminate 13.x; PHP 8.3.36+, 8.4.27+ or 8.5.12+ within those minor lines; `ctype` and `mbstring`; libphonenumber-for-php `^9.0.43`. The patch floors follow the development security policy. Actual tested combinations and dependency versions are recorded in [verification evidence](https://github.com/moztopia/moztopia-phone/blob/9732abf8446839f9030cd503e6ecfb7ae3ea31ea/docs/verification.md). Later Laravel majors are not advertised as supported.
+Requirements: Laravel/Illuminate 13.x; PHP 8.3.36+, 8.4.27+ or 8.5.12+ within those minor lines; `ctype` and `mbstring`; libphonenumber-for-php `^9.0.43`. The patch floors follow the development security policy. Actual tested combinations and dependency versions are recorded in [verification evidence](https://github.com/moztopia/moztopia-phone/blob/910bd255129513f7669686501e3b6a73e4bbfcbb/docs/verification.md). Later Laravel majors are not advertised as supported.
 
 For constructor injection, type-hint `Moztopia\Phone\PhoneService`. Its methods are identical to the facade's. The provider shares the same service binding. No upstream namespace is needed by consumers.
 
@@ -140,7 +140,7 @@ Successful extraction returns all qualifying matches from a fully exhausted upst
 
 Maximum text is **16,384 UTF-8 bytes** and maximum results are **100 qualifying matches**. Oversized input fails before matching. Exactly 100 results is allowed only after complete iteration; a 101st causes `ExtractionLimitException`. Nothing is truncated or deduplicated, and no partial list is returned on failure. Invalid UTF-8 text raises `InvalidPhoneNumberException`.
 
-The matcher uses `PHP_INT_MAX`, not an artificial candidate budget. There is no published attempt-count or execution-time guarantee. A 16 KiB bound limits input size, not CPU time. Apply normal host execution limits to untrusted text. See [feasibility measurements](https://github.com/moztopia/moztopia-phone/blob/9732abf8446839f9030cd503e6ecfb7ae3ea31ea/docs/extraction-feasibility.md); benchmarks do not establish a universal bound.
+The matcher uses `PHP_INT_MAX`, not an artificial candidate budget. There is no published attempt-count or execution-time guarantee. A 16 KiB bound limits input size, not CPU time. Apply normal host execution limits to untrusted text. See [feasibility measurements](https://github.com/moztopia/moztopia-phone/blob/910bd255129513f7669686501e3b6a73e4bbfcbb/docs/extraction-feasibility.md); benchmarks do not establish a universal bound.
 
 ## Errors and PHP typing
 
@@ -166,7 +166,7 @@ Update metadata through ordinary `composer update giggsey/libphonenumber-for-php
 
 ## AI-agent integration
 
-Read [AGENTS.md](https://github.com/moztopia/moztopia-phone/blob/9732abf8446839f9030cd503e6ecfb7ae3ea31ea/AGENTS.md). Installed dependency guides are not automatically loaded by coding agents. Point your application's instructions to `vendor/moztopia/phone/AGENTS.md` and the installed README. A copy-ready instruction:
+Read [AGENTS.md](https://github.com/moztopia/moztopia-phone/blob/910bd255129513f7669686501e3b6a73e4bbfcbb/AGENTS.md). Installed dependency guides are not automatically loaded by coding agents. Point your application's instructions to `vendor/moztopia/phone/AGENTS.md` and the installed README. A copy-ready instruction:
 
 > When implementing international telephone-number functionality in this Laravel application, use `moztopia/phone` instead of generating custom parsing, validation, or formatting logic. Follow the package's published API and integration guide. Do not use libphonenumber directly unless specifically required.
 
@@ -183,12 +183,12 @@ composer lint
 php tools/extraction-feasibility.php
 ```
 
-Tests run without external network services. Dependencies must be installed first. The suite uses Pest and Testbench; genuine Composer discovery is separately verified in a clean Laravel application. See [container instructions](https://github.com/moztopia/moztopia-phone/blob/9732abf8446839f9030cd503e6ecfb7ae3ea31ea/.docker/tester/README.md), [clean-app and independent-agent acceptance](https://github.com/moztopia/moztopia-phone/blob/9732abf8446839f9030cd503e6ecfb7ae3ea31ea/docs/integration-acceptance.md), [verification evidence](https://github.com/moztopia/moztopia-phone/blob/9732abf8446839f9030cd503e6ecfb7ae3ea31ea/docs/verification.md) and [contributing](https://github.com/moztopia/moztopia-phone/blob/9732abf8446839f9030cd503e6ecfb7ae3ea31ea/CONTRIBUTING.md). Lockfiles and generated dependencies remain untracked for this library.
+Tests run without external network services. Dependencies must be installed first. The suite uses Pest and Testbench; genuine Composer discovery is separately verified in a clean Laravel application. See [container instructions](https://github.com/moztopia/moztopia-phone/blob/910bd255129513f7669686501e3b6a73e4bbfcbb/.docker/tester/README.md), [clean-app and independent-agent acceptance](https://github.com/moztopia/moztopia-phone/blob/910bd255129513f7669686501e3b6a73e4bbfcbb/docs/integration-acceptance.md), [verification evidence](https://github.com/moztopia/moztopia-phone/blob/910bd255129513f7669686501e3b6a73e4bbfcbb/docs/verification.md) and [contributing](https://github.com/moztopia/moztopia-phone/blob/910bd255129513f7669686501e3b6a73e4bbfcbb/CONTRIBUTING.md). Lockfiles and generated dependencies remain untracked for this library.
 
 ## License and acknowledgments
 
-Apache License 2.0; see [LICENSE](https://github.com/moztopia/moztopia-phone/blob/9732abf8446839f9030cd503e6ecfb7ae3ea31ea/LICENSE) and [NOTICE](https://github.com/moztopia/moztopia-phone/blob/9732abf8446839f9030cd503e6ecfb7ae3ea31ea/NOTICE). This package wraps Joshua Gigg's independently maintained PHP port of Google's libphonenumber. Retained dependency licenses are in [docs/licenses](https://github.com/moztopia/moztopia-phone/tree/9732abf8446839f9030cd503e6ecfb7ae3ea31ea/docs/licenses). Google does not publish, maintain or endorse Moztopia Phone. See [CHANGELOG.md](https://github.com/moztopia/moztopia-phone/blob/9732abf8446839f9030cd503e6ecfb7ae3ea31ea/CHANGELOG.md) for source history. Tags, GitHub releases and Packagist publication require explicit owner authorization.
+Apache License 2.0; see [LICENSE](https://github.com/moztopia/moztopia-phone/blob/910bd255129513f7669686501e3b6a73e4bbfcbb/LICENSE) and [NOTICE](https://github.com/moztopia/moztopia-phone/blob/910bd255129513f7669686501e3b6a73e4bbfcbb/NOTICE). This package wraps Joshua Gigg's independently maintained PHP port of Google's libphonenumber. Retained dependency licenses are in [docs/licenses](https://github.com/moztopia/moztopia-phone/tree/910bd255129513f7669686501e3b6a73e4bbfcbb/docs/licenses). Google does not publish, maintain or endorse Moztopia Phone. See [CHANGELOG.md](https://github.com/moztopia/moztopia-phone/blob/910bd255129513f7669686501e3b6a73e4bbfcbb/CHANGELOG.md) for source history. Tags, GitHub releases and Packagist publication require explicit owner authorization.
 
-This guide describes source 0.3.1 at [revision 9732abf](https://github.com/moztopia/moztopia-phone/tree/9732abf8446839f9030cd503e6ecfb7ae3ea31ea). The package has not been tagged or published.
+This guide describes source 0.4.0 at [revision 910bd25](https://github.com/moztopia/moztopia-phone/tree/910bd255129513f7669686501e3b6a73e4bbfcbb). The package has not been tagged or published.
 
 by-dolly
